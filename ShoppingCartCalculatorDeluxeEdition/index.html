@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <title>简易购物车计算器精美版</title>
+
+  <script type = "text/javascript"></script>
+
+  <script>
+    //创建计算函数
+    function calculateTotal(price, quantity,discount)
+    {
+      let Total = price * quantity * (1 - discount);
+      return Total.toFixed(2);
+    }
+    //创建函数调用及显示
+    function displayReceipt()
+    {
+      //获取输入框信息
+      const productName = document.getElementById('productName').value;
+      const price = parseFloat(document.getElementById('price').value);
+      const quantity = parseInt(document.getElementById('quantity').value);
+      const discount = parseFloat(document.getElementById('discount').value);
+
+      //验证输入确保有效
+      if (!productName || isNaN(price) || isNaN(quantity) || isNaN(discount)) {
+        alert("请填写所有字段并确保输入有效！");
+        return;
+      }
+
+      if (discount < 0 || discount > 1) {
+        alert("折扣率必须在0到1之间！");
+        return;
+      }
+
+      //调用计算函数
+      let Total = calculateTotal(price, quantity,discount);
+
+      //弹窗输出最终结果
+      alert("商品名称："+productName+"\n"+
+              "商品单价：￥"+price.toFixed(2)+"\n"+
+              "商品数量："+quantity+"\n"+
+              "折扣率："+(discount * 100).toFixed(2)+"%\n"+
+              "总计：￥"+Total+"\n");
+    }
+  </script>
+
+</head>
+
+<body>
+
+<!--创建输入框并进行赋值-->
+<div>
+  <label>
+    商品名称：<input type = "text" id = "productName">
+  </label>
+  <br>
+  <label>
+    商品单价：<input type = "number" id = "price" min = "0" step = "0.01">
+  </label>
+  <br>
+  <label>
+    商品数量：<input type="number" id = "quantity" min = "1">
+  </label>
+  <br>
+  <label>
+    折扣率：<input type="number" id = "discount" min = "0" max = "1" step = "0.01">（以浮点数形式表示）
+  </label>
+  <br>
+</div>
+<!--设置完成按钮调用函数实现操作-->
+<button type = "button" onclick = "displayReceipt()">完成</button>
+
+</body>
+</html>
